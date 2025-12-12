@@ -1,0 +1,113 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --border: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 400px at 10% 10%, #0b1229 0%, #0f172a 40%, #0b1229 100%);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.container {
+  max-width: 560px;
+  margin: 48px auto;
+  padding: 24px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.title {
+  margin: 0 0 16px 0;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.label {
+  min-width: 88px;
+  color: var(--muted);
+}
+
+.select, .input {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  border: 1px solid var(--border);
+  background: #0b1229;
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.input:focus, .select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.25);
+}
+
+.actions {
+  margin-top: 16px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, transform .02s;
+}
+
+.button:hover { background: var(--primary-hover); }
+.button:active { transform: translateY(1px); }
+.button[disabled] { opacity: .6; cursor: not-allowed; }
+
+.status {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.status.error { color: var(--danger); }
+.status.result { color: var(--success); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
